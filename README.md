@@ -81,6 +81,10 @@ Upon completion, the script automatically generates several figures to evaluate 
 </div>
 <div align="center">
 
+  ![Energy consumption](images/fuel_consumption.png)
+  
+</div>
+
 ## ACC Dynamic Animation
 
 This repository also includes a standalone MATLAB script, `acc_animation.m`, used to generate a dynamic 2D animation of the two vehicles following each other. The script tracks the spatial relationship between the Follower (blue) and Leader (red) vehicles, providing a real-time visual overlay of the following simulation data:
@@ -95,6 +99,3 @@ This repository also includes a standalone MATLAB script, `acc_animation.m`, use
   
 </div>
 
-  ![Energy consumption](images/fuel_consumption.png)
-  
-</div>
