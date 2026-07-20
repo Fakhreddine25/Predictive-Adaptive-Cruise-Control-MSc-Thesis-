@@ -12,6 +12,7 @@ This repository contains the MATLAB/Simulink simulation framework for a multi-ob
 *   **`torino_drive_cycle.mat`**: The custom urban driving cycle containing the reference velocity profile and randomized hazardous stops.
 *   **`LUT_values.mat`**: Look-up table data containing vehicle parameters (engine maps, tire friction coefficients, gear ratios).
 *   **`Hazardous_stop_profile_torino.m`** & **`FitSmoothSurfaceExample.m`**: Scripts to generate urban hazards and fit the GTPOWER engine efficiency maps.
+![Speed zones - Driving loop](images/speed_zones.png)
 
 ## Prerequisites
 *   MATLAB & Simulink (R2024b or newer recommended)
