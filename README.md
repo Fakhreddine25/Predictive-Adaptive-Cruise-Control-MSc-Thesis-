@@ -12,9 +12,16 @@ This repository contains the MATLAB/Simulink simulation framework for a multi-ob
 *   **`torino_drive_cycle.mat`**: The custom urban driving cycle containing the reference velocity profile and randomized hazardous stops.
 *   **`LUT_values.mat`**: Look-up table data containing vehicle parameters (engine maps, tire friction coefficients, gear ratios).
 *   **`Hazardous_stop_profile_torino.m`** & **`FitSmoothSurfaceExample.m`**: Scripts to generate urban hazards and fit the GTPOWER engine efficiency maps.
+<div align="center">
+
+  ![Speed zones - Driving loop](images/speed_zones.png)
   
-![Speed zones - Driving loop](images/speed_zones.png)
-![Hazardous Velocity Profile](images/Driving_cycle.png)
+</div>
+<div align="center">
+
+  ![Hazardous Velocity Profile](images/Driving_cycle.png)
+  
+</div>
 
 ## Prerequisites
 *   MATLAB & Simulink (R2024b or newer recommended)
@@ -67,6 +74,13 @@ Upon completion, the script automatically generates several figures to evaluate 
 4.  **Attention Level:** Shows the randomized distraction states (1-3) injected into the human driver model.
 5.  **CTG State:** A boolean output showing exactly when the Decision Layer took over to prevent a collision.
 6.  **Energy Consumed:** Outputs a comparative graph of either SoC (%) or total Fuel Mass (g) used by both the leader and the follower.
-   ![Velocity Profile](images/velocity_prof.png)
-   ![Energy consumption](images/fuel_consumption.png)
-```
+<div align="center">
+
+  ![Velocity Profile](images/velocity_prof.png)
+  
+</div>
+<div align="center">
+
+  ![Energy consumption](images/fuel_consumption.png)
+  
+</div>
