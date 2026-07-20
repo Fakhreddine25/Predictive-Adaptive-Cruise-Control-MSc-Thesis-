@@ -81,6 +81,20 @@ Upon completion, the script automatically generates several figures to evaluate 
 </div>
 <div align="center">
 
+## ACC Dynamic Animation
+
+This repository also includes a standalone MATLAB script, `acc_animation.m`, used to generate a dynamic 2D animation of the two vehicles following each other. The script tracks the spatial relationship between the Follower (blue) and Leader (red) vehicles, providing a real-time visual overlay of the following simulation data:
+
+*   **Elapsed Time:** The current simulation time in seconds.
+*   **Longitudinal Distance:** The exact spacing between the vehicles in meters.
+*   **Emergency Interventions:** A dynamic `EMERGENCY: ACC ENGAGED` text warning that triggers automatically when the distance drops below the critical 10-meter safety threshold.
+
+<div align="center">
+
+  ![ACC Dynamic Simulation Animation](images/ACC_animation.png)
+  
+</div>
+
   ![Energy consumption](images/fuel_consumption.png)
   
 </div>
