@@ -6,27 +6,29 @@ This repository contains the MATLAB/Simulink simulation framework for a multi-ob
 
 ## Repository Contents
 
-*   **`main.m`** (or your script name): The primary MATLAB script that initializes parameters, loads the driving cycle, runs the Simulink model, and plots the results.
+*   **`Torino_PACC_Tracker.mlx`** (Torino_PACC_Tracker.m): The primary MATLAB script that initializes parameters, loads the driving cycle, runs the Simulink model, and plots the results.
 *   **`velocity_tracker_model.slx`**: The core Simulink model containing the vehicle plants, controllers, and decision layers.
+*   **`NMPCmodel.slx`**: Second version of the same Simulink model which utilizes an NMPC ACC controller as opposed to a Constant-Time-Gap (CTG) controller as in the velocity_tracker_model.slx.
 *   **`torino_drive_cycle.mat`**: The custom urban driving cycle containing the reference velocity profile and randomized hazardous stops.
 *   **`LUT_values.mat`**: Look-up table data containing vehicle parameters (engine maps, tire friction coefficients, gear ratios).
 *   **`Hazardous_stop_profile_torino.m`** & **`FitSmoothSurfaceExample.m`**: Scripts to generate urban hazards and fit the GTPOWER engine efficiency maps.
 
 ## Prerequisites
-*   MATLAB & Simulink (R2023a or newer recommended)
+*   MATLAB & Simulink (R2024b or newer recommended)
 *   Simulink Control Design 
 *   Model Predictive Control Toolbox (for the Nonlinear MPC block)
 
 ## How to Run the Simulation
 
-1.  Open the main MATLAB script.
-2.  **Select the Powertrain:** At the top of the script, set the `powertrain` variable to choose the vehicle type:
+1.  Open the main MATLAB script (Torino_PACC_Tracker).
+2.  **Select the Simulink file**: At the top of the script (dropdown), set the **nfile** variable for Velocity tracker model (CTG) or NMPC model (NMPC).
+3.  **Select the Powertrain:** At the top of the script, set the `powertrain` variable to choose the vehicle type:
     ```matlab
     powertrain = 1; % Electric Vehicle (EV) - Evaluates State of Charge (SoC)
     % OR
     powertrain = 2; % Internal Combustion Engine (ICE) - Evaluates Fuel Consumption
     ```
-3.  Run the script. It will automatically load the vehicle parameters, generate the required engine map (if ICE is selected), execute the Simulink model (`velocity_tracker_model.slx`), and generate post-processing plots.
+4.  Run the script. It will automatically load the vehicle parameters, generate the required engine map (if ICE is selected), execute the Simulink model (`velocity_tracker_model.slx`, for example), and generate post-processing plots.
 
 ## Simulink Model Architecture
 
@@ -42,7 +44,7 @@ The follower vehicle features a hybrid control architecture designed to test act
 *   **The Decision Layer:** A conditional switch mechanism monitors the absolute spacing error between the vehicles. If the distance drops below the critical safety threshold (`Ldes = 10` meters), the switch activates, overriding the human driver (`accPID`) and forcefully applying the automated emergency command (`accCTG` / `accNMPC`).
 
 ### 3. High-Fidelity Vehicle Dynamics (Ego Vehicle)
-Instead of simplified linear models, the system employs a 4-Degree of Freedom (4-DOF) nonlinear longitudinal vehicle plant. It continuously computes:
+Instead of simplified linear models, the system employs a 4-Degree of Freedom (4-DOF) nonlinear longitudinal vehicle plant [The model is borrowed from the DASD (Driver Assistance System Design course at Politecnico di Torino). It continuously computes:
 *   Engine & Clutch dynamics.
 *   Gearbox state with dynamic gear shifting.
 *   Differential and Wheel dynamics, including nonlinear tire slip and ABS interventions.
@@ -50,7 +52,7 @@ Instead of simplified linear models, the system employs a 4-Degree of Freedom (4
 
 ### 4. Energy Consumption Evaluation
 Energy optimization is evaluated based on the chosen powertrain configuration:
-*   **Fuel Consumption (ICE):** Uses a 2-D lookup table (`n-D T(u)`) representing a predictive combustion engine efficiency map. It takes real-time engine torque ($Te$) and engine speed ($\omega_e$) to calculate and integrate the fuel mass flow rate ($m_f$).
+*   **Fuel Consumption (ICE):** Uses a 2-D lookup table (`n-D T(u)`) representing a predictive combustion engine efficiency map. It takes real-time engine torque ($Te$) and engine speed ($\omega_e$) to calculate and integrate the fuel mass flow rate ($m_f$). [The fuel engine map is courtesy of GTPOWER]
 *   **State of Charge (EV):** Calculates mechanical and electrical power demands. It accurately models battery depletion and accounts for regenerative braking efficiency (`eta_regen = 0.85`) during deceleration phases to recover the State of Charge (SoC).
 
 ## Simulation Outputs
