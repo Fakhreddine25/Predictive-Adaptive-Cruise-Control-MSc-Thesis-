@@ -67,4 +67,6 @@ Upon completion, the script automatically generates several figures to evaluate 
 4.  **Attention Level:** Shows the randomized distraction states (1-3) injected into the human driver model.
 5.  **CTG State:** A boolean output showing exactly when the Decision Layer took over to prevent a collision.
 6.  **Energy Consumed:** Outputs a comparative graph of either SoC (%) or total Fuel Mass (g) used by both the leader and the follower.
+   ![Velocity Profile](images/velocity_prof.png)
+   ![Energy consumption](images/fuel_consumption.png)
 ```
